@@ -234,9 +234,46 @@ void test()
     return;
 }
 
+void test2()
+{
+    struct Deque deque = make_deque();
+    for (int i = 0; i < 12; i++)
+    {
+        deque_push_back(&deque, i);
+        deque_print(&deque);
+    }
+    for (int i = 0; i < 10; i++)
+    {
+        for (int j = 0; j < 12; j++)
+        {
+            switch (j % 4)
+            {
+            case 0:
+                deque_push_front(&deque, (i + 1) * 12 + j);
+                break;
+
+            case 1:
+                deque_push_back(&deque, (i + 1) * 12 + j);
+                break;
+
+            case 2:
+                deque_pop_front(&deque);
+                break;
+
+            case 3:
+                deque_pop_back(&deque);
+                break;
+            }
+            deque_print(&deque);
+        }
+    }
+    delete_deque(&deque);
+}
+
 int main(void)
 {
     test();
+    test2();
 
     return 0;
 }
